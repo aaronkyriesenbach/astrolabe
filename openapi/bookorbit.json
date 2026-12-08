@@ -1,0 +1,649 @@
+{
+  "info": {
+    "contact": {},
+    "description": "BookOrbit server API",
+    "title": "BookOrbit API",
+    "version": "v3.12.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/v1/admin/ai/connections": {
+      "get": {
+        "operationId": "AiAdminController_listConnections",
+        "tags": [
+          "AiAdmin"
+        ],
+        "x-api-key": "interactive"
+      },
+      "post": {
+        "operationId": "AiAdminController_createConnection",
+        "tags": [
+          "AiAdmin"
+        ],
+        "x-api-key": "interactive"
+      }
+    },
+    "/api/v1/admin/ai/connections/{id}": {
+      "delete": {
+        "operationId": "AiAdminController_deleteConnection",
+        "tags": [
+          "AiAdmin"
+        ],
+        "x-api-key": "interactive"
+      },
+      "patch": {
+        "operationId": "AiAdminController_updateConnection",
+        "tags": [
+          "AiAdmin"
+        ],
+        "x-api-key": "interactive"
+      }
+    },
+    "/api/v1/admin/ai/settings": {
+      "get": {
+        "operationId": "AiAdminController_getSettings",
+        "tags": [
+          "AiAdmin"
+        ],
+        "x-api-key": "interactive"
+      }
+    },
+    "/api/v1/admin/ai/settings/budget": {
+      "put": {
+        "operationId": "AiAdminController_updateBudget",
+        "tags": [
+          "AiAdmin"
+        ],
+        "x-api-key": "interactive"
+      }
+    },
+    "/api/v1/admin/ai/settings/features/{feature}": {
+      "put": {
+        "operationId": "AiAdminController_updateFeature",
+        "tags": [
+          "AiAdmin"
+        ],
+        "x-api-key": "interactive"
+      }
+    },
+    "/api/v1/admin/ai/settings/slots": {
+      "put": {
+        "operationId": "AiAdminController_updateSlots",
+        "tags": [
+          "AiAdmin"
+        ],
+        "x-api-key": "interactive"
+      }
+    },
+    "/api/v1/admin/book-request-automation": {
+      "get": {
+        "operationId": "BookRequestAutomationController_get",
+        "tags": [
+          "BookRequestAutomation"
+        ]
+      },
+      "put": {
+        "operationId": "BookRequestAutomationController_update",
+        "tags": [
+          "BookRequestAutomation"
+        ]
+      }
+    },
+    "/api/v1/admin/download-clients": {
+      "get": {
+        "operationId": "DownloadClientController_findAll",
+        "tags": [
+          "DownloadClient"
+        ]
+      },
+      "post": {
+        "operationId": "DownloadClientController_create",
+        "tags": [
+          "DownloadClient"
+        ]
+      }
+    },
+    "/api/v1/admin/download-clients/{id}": {
+      "delete": {
+        "operationId": "DownloadClientController_remove",
+        "tags": [
+          "DownloadClient"
+        ]
+      },
+      "put": {
+        "operationId": "DownloadClientController_update",
+        "tags": [
+          "DownloadClient"
+        ]
+      }
+    },
+    "/api/v1/admin/request-indexer-managers": {
+      "get": {
+        "operationId": "IndexerManagerController_findAll",
+        "tags": [
+          "IndexerManager"
+        ]
+      },
+      "post": {
+        "operationId": "IndexerManagerController_create",
+        "tags": [
+          "IndexerManager"
+        ]
+      }
+    },
+    "/api/v1/admin/request-indexer-managers/{id}": {
+      "delete": {
+        "operationId": "IndexerManagerController_remove",
+        "tags": [
+          "IndexerManager"
+        ]
+      },
+      "put": {
+        "operationId": "IndexerManagerController_update",
+        "tags": [
+          "IndexerManager"
+        ]
+      }
+    },
+    "/api/v1/admin/request-indexers": {
+      "get": {
+        "operationId": "IndexerController_findAll",
+        "tags": [
+          "Indexer"
+        ]
+      },
+      "post": {
+        "operationId": "IndexerController_create",
+        "tags": [
+          "Indexer"
+        ]
+      }
+    },
+    "/api/v1/admin/request-indexers/{id}": {
+      "delete": {
+        "operationId": "IndexerController_remove",
+        "tags": [
+          "Indexer"
+        ]
+      },
+      "put": {
+        "operationId": "IndexerController_update",
+        "tags": [
+          "Indexer"
+        ]
+      }
+    },
+    "/api/v1/app-info": {
+      "get": {
+        "operationId": "AppInfoController_getAppInfo",
+        "tags": [
+          "AppInfo"
+        ]
+      }
+    },
+    "/api/v1/app-settings": {
+      "get": {
+        "operationId": "AppSettingsController_listSettings",
+        "tags": [
+          "AppSettings"
+        ]
+      }
+    },
+    "/api/v1/app-settings/api-keys": {
+      "get": {
+        "operationId": "AppSettingsController_getApiKeySettings",
+        "tags": [
+          "AppSettings"
+        ]
+      },
+      "put": {
+        "operationId": "AppSettingsController_updateApiKeySettings",
+        "tags": [
+          "AppSettings"
+        ]
+      }
+    },
+    "/api/v1/app-settings/cross-platform-path-sanitization": {
+      "get": {
+        "operationId": "AppSettingsController_getCrossPlatformPathSanitization",
+        "tags": [
+          "AppSettings"
+        ]
+      },
+      "put": {
+        "operationId": "AppSettingsController_setCrossPlatformPathSanitization",
+        "tags": [
+          "AppSettings"
+        ]
+      }
+    },
+    "/api/v1/app-settings/default-library-access": {
+      "get": {
+        "operationId": "AppSettingsController_getDefaultLibraryAccess",
+        "tags": [
+          "AppSettings"
+        ]
+      },
+      "put": {
+        "operationId": "AppSettingsController_setDefaultLibraryAccess",
+        "tags": [
+          "AppSettings"
+        ]
+      }
+    },
+    "/api/v1/app-settings/download-pattern": {
+      "get": {
+        "operationId": "AppSettingsController_getDownloadPattern",
+        "tags": [
+          "AppSettings"
+        ]
+      },
+      "put": {
+        "operationId": "AppSettingsController_setDownloadPattern",
+        "tags": [
+          "AppSettings"
+        ]
+      }
+    },
+    "/api/v1/app-settings/invitation-lifetime": {
+      "get": {
+        "operationId": "AppSettingsController_getInvitationLifetime",
+        "tags": [
+          "AppSettings"
+        ]
+      },
+      "put": {
+        "operationId": "AppSettingsController_setInvitationLifetime",
+        "tags": [
+          "AppSettings"
+        ],
+        "x-api-key": "interactive"
+      }
+    },
+    "/api/v1/app-settings/oidc/providers": {
+      "get": {
+        "operationId": "AppSettingsController_listOidcProviders",
+        "tags": [
+          "AppSettings"
+        ]
+      },
+      "post": {
+        "operationId": "AppSettingsController_createOidcProvider",
+        "tags": [
+          "AppSettings"
+        ]
+      }
+    },
+    "/api/v1/app-settings/oidc/providers/reorder": {
+      "put": {
+        "operationId": "AppSettingsController_reorderOidcProviders",
+        "tags": [
+          "AppSettings"
+        ]
+      }
+    },
+    "/api/v1/app-settings/oidc/providers/{slug}": {
+      "delete": {
+        "operationId": "AppSettingsController_deleteOidcProvider",
+        "tags": [
+          "AppSettings"
+        ]
+      },
+      "put": {
+        "operationId": "AppSettingsController_updateOidcProvider",
+        "tags": [
+          "AppSettings"
+        ]
+      }
+    },
+    "/api/v1/app-settings/oidc/providers/{slug}/group-mappings": {
+      "get": {
+        "operationId": "AppSettingsController_listProviderGroupMappings",
+        "tags": [
+          "AppSettings"
+        ]
+      },
+      "post": {
+        "operationId": "AppSettingsController_createProviderGroupMapping",
+        "tags": [
+          "AppSettings"
+        ]
+      }
+    },
+    "/api/v1/app-settings/oidc/providers/{slug}/group-mappings/{id}": {
+      "delete": {
+        "operationId": "AppSettingsController_deleteProviderGroupMapping",
+        "tags": [
+          "AppSettings"
+        ]
+      }
+    },
+    "/api/v1/app-settings/starting-permissions": {
+      "get": {
+        "operationId": "AppSettingsController_getStartingPermissions",
+        "tags": [
+          "AppSettings"
+        ]
+      },
+      "put": {
+        "operationId": "AppSettingsController_setStartingPermissions",
+        "tags": [
+          "AppSettings"
+        ],
+        "x-api-key": "interactive"
+      }
+    },
+    "/api/v1/app-settings/upload-pattern": {
+      "get": {
+        "operationId": "AppSettingsController_getUploadPattern",
+        "tags": [
+          "AppSettings"
+        ]
+      },
+      "put": {
+        "operationId": "AppSettingsController_setUploadPattern",
+        "tags": [
+          "AppSettings"
+        ]
+      }
+    },
+    "/api/v1/app-settings/upload-pattern-folder": {
+      "get": {
+        "operationId": "AppSettingsController_getUploadPatternBookPerFolder",
+        "tags": [
+          "AppSettings"
+        ]
+      },
+      "put": {
+        "operationId": "AppSettingsController_setUploadPatternBookPerFolder",
+        "tags": [
+          "AppSettings"
+        ]
+      }
+    },
+    "/api/v1/app-settings/{key}": {
+      "patch": {
+        "operationId": "AppSettingsController_update",
+        "tags": [
+          "AppSettings"
+        ]
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "tags": [
+          "Auth"
+        ],
+        "x-api-key": "interactive",
+        "x-public": true
+      }
+    },
+    "/api/v1/auth/login-options": {
+      "get": {
+        "operationId": "AuthController_loginOptions",
+        "tags": [
+          "Auth"
+        ],
+        "x-api-key": "interactive",
+        "x-public": true
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "operationId": "AuthController_me",
+        "tags": [
+          "Auth"
+        ],
+        "x-api-key": "allowed"
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "operationId": "AuthController_refresh",
+        "tags": [
+          "Auth"
+        ],
+        "x-api-key": "interactive",
+        "x-public": true
+      }
+    },
+    "/api/v1/auth/setup": {
+      "post": {
+        "operationId": "AuthController_setup",
+        "tags": [
+          "Auth"
+        ],
+        "x-api-key": "interactive",
+        "x-public": true
+      }
+    },
+    "/api/v1/auth/setup-status": {
+      "get": {
+        "operationId": "AuthController_setupStatus",
+        "tags": [
+          "Auth"
+        ],
+        "x-api-key": "interactive",
+        "x-public": true
+      }
+    },
+    "/api/v1/book-dock/docks/admin": {
+      "get": {
+        "operationId": "LibraryDockController_getAdmin",
+        "tags": [
+          "LibraryDock"
+        ]
+      }
+    },
+    "/api/v1/book-dock/docks/{libraryId}": {
+      "put": {
+        "operationId": "LibraryDockController_update",
+        "tags": [
+          "LibraryDock"
+        ]
+      }
+    },
+    "/api/v1/book-dock/settings": {
+      "get": {
+        "operationId": "BookDockController_getSettings",
+        "tags": [
+          "BookDock"
+        ]
+      },
+      "put": {
+        "operationId": "BookDockController_updateSettings",
+        "tags": [
+          "BookDock"
+        ]
+      }
+    },
+    "/api/v1/book-metadata-fetch/config": {
+      "get": {
+        "operationId": "BookMetadataFetchController_getConfig",
+        "tags": [
+          "BookMetadataFetch"
+        ]
+      },
+      "put": {
+        "operationId": "BookMetadataFetchController_updateConfig",
+        "tags": [
+          "BookMetadataFetch"
+        ]
+      }
+    },
+    "/api/v1/book-metadata-fetch/config/libraries/{id}": {
+      "get": {
+        "operationId": "BookMetadataFetchController_getLibraryConfig",
+        "tags": [
+          "BookMetadataFetch"
+        ]
+      },
+      "put": {
+        "operationId": "BookMetadataFetchController_updateLibraryConfig",
+        "tags": [
+          "BookMetadataFetch"
+        ]
+      }
+    },
+    "/api/v1/email/providers": {
+      "get": {
+        "operationId": "EmailProviderController_findAll",
+        "tags": [
+          "EmailProvider"
+        ]
+      },
+      "post": {
+        "operationId": "EmailProviderController_create",
+        "tags": [
+          "EmailProvider"
+        ]
+      }
+    },
+    "/api/v1/email/providers/system": {
+      "delete": {
+        "operationId": "EmailProviderController_clearSystemProvider",
+        "tags": [
+          "EmailProvider"
+        ]
+      }
+    },
+    "/api/v1/email/providers/{id}": {
+      "delete": {
+        "operationId": "EmailProviderController_remove",
+        "tags": [
+          "EmailProvider"
+        ]
+      },
+      "put": {
+        "operationId": "EmailProviderController_update",
+        "tags": [
+          "EmailProvider"
+        ]
+      }
+    },
+    "/api/v1/email/providers/{id}/default": {
+      "patch": {
+        "operationId": "EmailProviderController_setDefault",
+        "tags": [
+          "EmailProvider"
+        ]
+      }
+    },
+    "/api/v1/email/providers/{id}/share": {
+      "patch": {
+        "operationId": "EmailProviderController_toggleShared",
+        "tags": [
+          "EmailProvider"
+        ]
+      }
+    },
+    "/api/v1/email/providers/{id}/system": {
+      "patch": {
+        "operationId": "EmailProviderController_setSystemProvider",
+        "tags": [
+          "EmailProvider"
+        ]
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "operationId": "HealthController_check",
+        "tags": [
+          "Health"
+        ],
+        "x-public": true
+      }
+    },
+    "/api/v1/libraries": {
+      "get": {
+        "operationId": "LibraryController_findAll",
+        "tags": [
+          "Library"
+        ]
+      },
+      "post": {
+        "operationId": "LibraryController_create",
+        "tags": [
+          "Library"
+        ]
+      }
+    },
+    "/api/v1/libraries/{id}": {
+      "delete": {
+        "operationId": "LibraryController_remove",
+        "tags": [
+          "Library"
+        ]
+      },
+      "patch": {
+        "operationId": "LibraryController_update",
+        "tags": [
+          "Library"
+        ]
+      }
+    },
+    "/api/v1/metadata-preferences/global": {
+      "get": {
+        "operationId": "MetadataPreferencesController_getGlobal",
+        "tags": [
+          "MetadataPreferences"
+        ]
+      },
+      "put": {
+        "operationId": "MetadataPreferencesController_setGlobal",
+        "tags": [
+          "MetadataPreferences"
+        ]
+      }
+    },
+    "/api/v1/metadata-preferences/libraries/{id}": {
+      "delete": {
+        "operationId": "MetadataPreferencesController_resetLibraryToGlobal",
+        "tags": [
+          "MetadataPreferences"
+        ]
+      },
+      "get": {
+        "operationId": "MetadataPreferencesController_getForLibrary",
+        "tags": [
+          "MetadataPreferences"
+        ]
+      },
+      "put": {
+        "operationId": "MetadataPreferencesController_setLibraryOverrides",
+        "tags": [
+          "MetadataPreferences"
+        ]
+      }
+    },
+    "/api/v1/metadata-preferences/providers": {
+      "get": {
+        "operationId": "ProviderConfigController_getConfig",
+        "tags": [
+          "ProviderConfig"
+        ]
+      },
+      "put": {
+        "operationId": "ProviderConfigController_updateConfig",
+        "tags": [
+          "ProviderConfig"
+        ]
+      }
+    },
+    "/api/v1/metadata-score/weights": {
+      "get": {
+        "operationId": "MetadataScoreController_getWeights",
+        "tags": [
+          "MetadataScore"
+        ]
+      },
+      "patch": {
+        "operationId": "MetadataScoreController_updateWeights",
+        "tags": [
+          "MetadataScore"
+        ]
+      }
+    }
+  }
+}

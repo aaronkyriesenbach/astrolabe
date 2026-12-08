@@ -1,0 +1,3490 @@
+{
+  "$defs": {
+    "ref": {
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ref"
+      ],
+      "type": "object"
+    },
+    "secret": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "env"
+          ]
+        },
+        {
+          "required": [
+            "file"
+          ]
+        }
+      ],
+      "properties": {
+        "env": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Sections that are absent are not managed. Sections that are present are fully managed: omitted fields are reset to the server defaults and, with reconciler.prune, extra resources are deleted.",
+  "properties": {
+    "ai": {
+      "additionalProperties": false,
+      "properties": {
+        "budget": {
+          "additionalProperties": false,
+          "properties": {
+            "buildsPerMonth": {
+              "anyOf": [
+                {},
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "monthlyBudget": {
+              "anyOf": [
+                {},
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "connections": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "apiType": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "baseUrl": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "headers": {
+                "anyOf": [
+                  {},
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "key": {
+                "anyOf": [
+                  {},
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "maxParallel": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "networkProfile": {
+                "anyOf": [
+                  {},
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "requestsPerMinute": {
+                "anyOf": [
+                  {},
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "timeoutMs": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "apiType",
+              "baseUrl",
+              "name"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "features": {
+          "additionalProperties": {
+            "additionalProperties": false,
+            "properties": {
+              "buildsPerMonth": {
+                "anyOf": [
+                  {},
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "confirmPrivacy": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "enabled": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "limits": {
+                "anyOf": [
+                  {
+                    "properties": {},
+                    "type": "object"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "monthlyBudget": {
+                "anyOf": [
+                  {},
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "readerMonthlyBudget": {},
+              "readerRequestsPerMonth": {}
+            },
+            "type": "object"
+          },
+          "type": "object"
+        },
+        "slots": {
+          "additionalProperties": false,
+          "properties": {
+            "careful": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "connectionId": {},
+                    "effort": {
+                      "type": "string"
+                    },
+                    "jsonMode": {
+                      "type": "string"
+                    },
+                    "maxOutputTokens": {},
+                    "model": {},
+                    "prices": {}
+                  },
+                  "type": "object"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "fast": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "connectionId": {},
+                    "effort": {
+                      "type": "string"
+                    },
+                    "jsonMode": {
+                      "type": "string"
+                    },
+                    "maxOutputTokens": {},
+                    "model": {},
+                    "prices": {}
+                  },
+                  "type": "object"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "vision": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "connectionId": {},
+                    "effort": {
+                      "type": "string"
+                    },
+                    "jsonMode": {
+                      "type": "string"
+                    },
+                    "maxOutputTokens": {},
+                    "model": {},
+                    "prices": {}
+                  },
+                  "type": "object"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "autoFetch": {
+      "additionalProperties": false,
+      "properties": {
+        "global": {
+          "additionalProperties": false,
+          "properties": {
+            "conditions": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "missingFields": {
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "fields": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "neverFetched": {
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "scoreThreshold": {
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "threshold": {
+                          "type": "number"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "enabled": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "triggerOnImport": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "libraries": {
+          "additionalProperties": {
+            "type": "object"
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "bookRequests": {
+      "additionalProperties": false,
+      "properties": {
+        "automation": {
+          "additionalProperties": false,
+          "properties": {
+            "autoGrabEnabled": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "autoGrabMinScore": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "autoRetryEnabled": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "autoSearchEnabled": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "autoSearchIntervalHours": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "autoSearchMaxAgeDays": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "destinations": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "audiobook": {
+                      "properties": {
+                        "folderId": {},
+                        "libraryId": {}
+                      },
+                      "type": "object"
+                    },
+                    "ebook": {
+                      "properties": {
+                        "folderId": {},
+                        "libraryId": {}
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "importFormats": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "maxAutoGrabAttempts": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "profiles": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "audiobook": {
+                      "type": "array"
+                    },
+                    "ebook": {
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "verificationEnabled": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "verificationThreshold": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "downloadClients": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "adapterType": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "allowPrivateAddress": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "audiobookCategory": {
+                "anyOf": [
+                  {},
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "baseUrl": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "category": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "color": {},
+              "comicCategory": {
+                "anyOf": [
+                  {},
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "enabled": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "password": {
+                "anyOf": [
+                  {},
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "pathMappings": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "properties": {
+                        "localPath": {
+                          "type": "string"
+                        },
+                        "remotePath": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "priority": {},
+              "removeCompletedDownloads": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "useHardlinks": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "username": {}
+            },
+            "required": [
+              "adapterType",
+              "allowPrivateAddress",
+              "baseUrl",
+              "name",
+              "pathMappings"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "indexerManagers": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "allowPrivateAddress": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "autoExpandCategories": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "baseUrl": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "color": {},
+              "credential": {
+                "anyOf": [
+                  {},
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "enabled": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "inheritSeedLimits": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "networkProfile": {
+                "anyOf": [
+                  {},
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "overallSearchBudgetSeconds": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "perIndexerTimeoutSeconds": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "syncNewIndexers": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "allowPrivateAddress",
+              "baseUrl",
+              "credential",
+              "name",
+              "type"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "indexers": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "adapterType": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "allowPrivateAddress": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "applyTrackerSeedGoals": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "baseUrl": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "categories": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "audiobook": {
+                        "items": {
+                          "type": "number"
+                        },
+                        "type": "array"
+                      },
+                      "ebook": {
+                        "items": {
+                          "type": "number"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "color": {},
+              "credential": {
+                "anyOf": [
+                  {},
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "disabledMediaKinds": {
+                "anyOf": [
+                  {
+                    "type": "array"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "enabled": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "isbnSearchDisabled": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "networkProfile": {
+                "anyOf": [
+                  {},
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "seedRatioGoal": {
+                "anyOf": [
+                  {},
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "seedTimeMinutes": {
+                "anyOf": [
+                  {},
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "settings": {
+                "anyOf": [
+                  {
+                    "properties": {},
+                    "type": "object"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "adapterType",
+              "allowPrivateAddress",
+              "baseUrl",
+              "name"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "email": {
+      "additionalProperties": false,
+      "properties": {
+        "providers": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "auth": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "fromAddress": {
+                "anyOf": [
+                  {},
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "fromName": {
+                "anyOf": [
+                  {},
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "host": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "isDefault": {},
+              "isShared": {},
+              "isSystemProvider": {},
+              "name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "password": {
+                "anyOf": [
+                  {},
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "port": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "ssl": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "startTls": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "tlsRejectUnauthorized": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "username": {
+                "anyOf": [
+                  {},
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "auth",
+              "host",
+              "name",
+              "port",
+              "ssl",
+              "startTls",
+              "tlsRejectUnauthorized"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "libraries": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "addedAtSource": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "allowedFormats": {
+            "anyOf": [
+              {
+                "type": "array"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "autoScanCronExpression": {
+            "anyOf": [
+              {},
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "bookMetadataFetchConfig": {},
+          "bookMetadataFetchLastQueuedCount": {},
+          "bookMetadataFetchLastRunAt": {},
+          "coverAspectRatio": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "displayOrder": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "excludePatterns": {
+            "anyOf": [
+              {
+                "type": "array"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "fileNamingPattern": {
+            "anyOf": [
+              {},
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "fileRenameEnabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "fileWriteAllFiles": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "fileWriteAudioEnabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "fileWriteAudioMaxFileSizeMb": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "fileWriteCbxEnabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "fileWriteCbxMaxFileSizeMb": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "fileWriteEnabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "fileWriteEpubEnabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "fileWriteEpubMaxFileSizeMb": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "fileWriteFb2Enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "fileWriteFb2MaxFileSizeMb": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "fileWriteKindleEnabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "fileWriteKindleMaxFileSizeMb": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "fileWritePdfEnabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "fileWritePdfMaxFileSizeMb": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "fileWriteReadAlongEnabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "fileWriteReadAlongMaxFileSizeMb": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "fileWriteWriteCover": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "folders": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "formatPriority": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "icon": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "koreaderHashRevision": {},
+          "markAsFinishedPercentComplete": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "metadataFetchPreferences": {},
+          "metadataPrecedence": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "organizationMode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "readOnly": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "readingThreshold": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "regexMetadata": {
+            "anyOf": [
+              {},
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "watch": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          }
+        },
+        "required": [
+          "folders",
+          "icon",
+          "name"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "libraryDock": {
+      "additionalProperties": false,
+      "properties": {
+        "libraries": {
+          "additionalProperties": {
+            "additionalProperties": false,
+            "properties": {
+              "autoFetchMetadata": {
+                "anyOf": [
+                  {},
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "autoFinalizeEnabled": {
+                "anyOf": [
+                  {},
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "autoFinalizeMetadataMode": {
+                "anyOf": [
+                  {},
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "autoFinalizeThreshold": {
+                "anyOf": [
+                  {},
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "autoJoin": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "enabled": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "folderName": {},
+              "keepOriginal": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "$ref": "#/$defs/ref"
+                  },
+                  {
+                    "$ref": "#/$defs/secret"
+                  }
+                ]
+              },
+              "targetFolderId": {}
+            },
+            "type": "object"
+          },
+          "type": "object"
+        },
+        "settings": {
+          "additionalProperties": false,
+          "properties": {
+            "autoFetchMetadata": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "autoFinalizeEnabled": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "autoFinalizeFolderId": {
+              "anyOf": [
+                {},
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "autoFinalizeLibraryId": {
+              "anyOf": [
+                {},
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "autoFinalizeMetadataMode": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "autoFinalizeThreshold": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "unsortedAutoJoin": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "unsortedKeepOriginal": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "metadata": {
+      "additionalProperties": false,
+      "properties": {
+        "global": {
+          "additionalProperties": false,
+          "properties": {
+            "fields": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "abridged": {
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "mergeStrategy": {
+                          "type": "string"
+                        },
+                        "providers": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "audioCover": {
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "mergeStrategy": {
+                          "type": "string"
+                        },
+                        "providers": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "authors": {
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "mergeStrategy": {
+                          "type": "string"
+                        },
+                        "providers": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "communityRating": {
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "mergeStrategy": {
+                          "type": "string"
+                        },
+                        "providers": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "cover": {
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "mergeStrategy": {
+                          "type": "string"
+                        },
+                        "providers": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "description": {
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "mergeStrategy": {
+                          "type": "string"
+                        },
+                        "providers": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "duration": {
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "mergeStrategy": {
+                          "type": "string"
+                        },
+                        "providers": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "genres": {
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "mergeStrategy": {
+                          "type": "string"
+                        },
+                        "providers": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "isbn": {
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "mergeStrategy": {
+                          "type": "string"
+                        },
+                        "providers": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "language": {
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "mergeStrategy": {
+                          "type": "string"
+                        },
+                        "providers": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "narrators": {
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "mergeStrategy": {
+                          "type": "string"
+                        },
+                        "providers": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "originalPublishedYear": {
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "mergeStrategy": {
+                          "type": "string"
+                        },
+                        "providers": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "pageCount": {
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "mergeStrategy": {
+                          "type": "string"
+                        },
+                        "providers": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "publishedYear": {
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "mergeStrategy": {
+                          "type": "string"
+                        },
+                        "providers": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "publisher": {
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "mergeStrategy": {
+                          "type": "string"
+                        },
+                        "providers": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "seriesIndex": {
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "mergeStrategy": {
+                          "type": "string"
+                        },
+                        "providers": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "seriesName": {
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "mergeStrategy": {
+                          "type": "string"
+                        },
+                        "providers": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "subtitle": {
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "mergeStrategy": {
+                          "type": "string"
+                        },
+                        "providers": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "title": {
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean"
+                        },
+                        "mergeStrategy": {
+                          "type": "string"
+                        },
+                        "providers": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "options": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "genres": {
+                      "properties": {
+                        "blocklist": {
+                          "type": "array"
+                        },
+                        "maxCount": {},
+                        "mode": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "providerIdMode": {
+                      "type": "string"
+                    },
+                    "saveProviderIds": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "libraries": {
+          "additionalProperties": {
+            "type": "object"
+          },
+          "type": "object"
+        },
+        "providers": {
+          "additionalProperties": false,
+          "properties": {
+            "amazon": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "cookie": {
+                      "type": "string"
+                    },
+                    "domain": {
+                      "type": "string"
+                    },
+                    "enabled": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "audible": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "domain": {
+                      "type": "string"
+                    },
+                    "enabled": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "audnexus": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "enabled": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "comicvine": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "apiKey": {
+                      "type": "string"
+                    },
+                    "enabled": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "goodreads": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "enabled": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "google": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "apiKey": {
+                      "type": "string"
+                    },
+                    "enabled": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "hardcover": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "apiKey": {
+                      "type": "string"
+                    },
+                    "enabled": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "itunes": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "coverResolution": {
+                      "type": "string"
+                    },
+                    "enabled": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "kobo": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "country": {
+                      "type": "string"
+                    },
+                    "enabled": {
+                      "type": "boolean"
+                    },
+                    "language": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "librofm": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "enabled": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "openLibrary": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "enabled": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "ranobedb": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "enabled": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "scoreWeights": {
+          "additionalProperties": false,
+          "properties": {
+            "aladinId": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "amazonId": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "authors": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "coverSource": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "genres": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "goodreadsId": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "googleBooksId": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "hardcoverId": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "isbn10": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "isbn13": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "itunesId": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "koboId": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "language": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "openLibraryId": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "pageCount": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "publishedYear": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "publisher": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "rating": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "seriesIndex": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "seriesName": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "subtitle": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "tags": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "oidcProviders": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "autoProvision": {
+            "anyOf": [
+              {
+                "properties": {
+                  "allowLocalLinking": {
+                    "type": "boolean"
+                  },
+                  "defaultPermissionNames": {
+                    "type": "array"
+                  },
+                  "enabled": {
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "claimMapping": {
+            "anyOf": [
+              {
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "groups": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "username": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "clientId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "clientSecret": {
+            "anyOf": [
+              {},
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "displayName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "displayOrder": {},
+          "enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "groupMappings": {},
+          "iconUrl": {
+            "anyOf": [
+              {},
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "issuerUri": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "scopes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          },
+          "slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/ref"
+              },
+              {
+                "$ref": "#/$defs/secret"
+              }
+            ]
+          }
+        },
+        "required": [
+          "clientId",
+          "displayName",
+          "issuerUri",
+          "slug"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "reconciler": {
+      "additionalProperties": false,
+      "properties": {
+        "allowVersionSkew": {
+          "type": "boolean"
+        },
+        "interval": {
+          "type": "string"
+        },
+        "prune": {
+          "type": "boolean"
+        },
+        "readyTimeout": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "server": {
+      "additionalProperties": false,
+      "properties": {
+        "admin": {
+          "additionalProperties": false,
+          "properties": {
+            "email": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "password": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "username": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "setupToken": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/secret"
+            }
+          ]
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "settings": {
+      "additionalProperties": false,
+      "properties": {
+        "apiKeys": {
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "maxLifetimeDays": {
+              "anyOf": [
+                {},
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "crossPlatformPathSanitization": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "$ref": "#/$defs/ref"
+            },
+            {
+              "$ref": "#/$defs/secret"
+            }
+          ]
+        },
+        "defaultLibraryAccess": {
+          "anyOf": [
+            {
+              "type": "array"
+            },
+            {
+              "$ref": "#/$defs/ref"
+            },
+            {
+              "$ref": "#/$defs/secret"
+            }
+          ]
+        },
+        "downloadFilePattern": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/ref"
+            },
+            {
+              "$ref": "#/$defs/secret"
+            }
+          ]
+        },
+        "general": {
+          "additionalProperties": false,
+          "properties": {
+            "allow_registration": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "audit_retention_days": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "authors_auto_enrichment_config": {
+              "anyOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "authors_auto_enrichment_enabled": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "authors_auto_enrichment_write_mode": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "authors_provider_audnexus_enabled": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "max_upload_size_mb": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "opds_enabled": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            },
+            "update_check_enabled": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/$defs/ref"
+                },
+                {
+                  "$ref": "#/$defs/secret"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "invitationLifetimeMinutes": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "$ref": "#/$defs/ref"
+            },
+            {
+              "$ref": "#/$defs/secret"
+            }
+          ]
+        },
+        "startingPermissions": {
+          "anyOf": [
+            {
+              "type": "array"
+            },
+            {
+              "$ref": "#/$defs/ref"
+            },
+            {
+              "$ref": "#/$defs/secret"
+            }
+          ]
+        },
+        "uploadFilePattern": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/ref"
+            },
+            {
+              "$ref": "#/$defs/secret"
+            }
+          ]
+        },
+        "uploadFilePatternFolder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/ref"
+            },
+            {
+              "$ref": "#/$defs/secret"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  "title": "bookorbit-reconciler configuration",
+  "type": "object"
+}

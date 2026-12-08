@@ -1,0 +1,7 @@
+.git
+bin
+e2e
+openapi
+tools
+*.md
+Makefile

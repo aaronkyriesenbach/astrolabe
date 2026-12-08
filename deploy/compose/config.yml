@@ -1,0 +1,24 @@
+server:
+  admin:
+    username: admin
+    name: Administrator
+    email: admin@example.com
+
+reconciler:
+  prune: false
+  interval: 5m
+
+settings:
+  general:
+    allow_registration: false
+    opds_enabled: true
+  uploadFilePattern: "<{authors:first}|Unknown>/<{title}|{originalFilename}>"
+
+libraries:
+  - name: Books
+    icon: book
+    folders: [/books/ebooks]
+    watch: true
+  - name: Audiobooks
+    icon: headphones
+    folders: [/books/audiobooks]

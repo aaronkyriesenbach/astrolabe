@@ -1,0 +1,149 @@
+server:
+  url: http://localhost:3000
+  setupToken: {env: SETUP_BOOTSTRAP_TOKEN}
+  admin:
+    username: admin
+    name: Administrator
+    email: admin@example.com
+    password: {env: BOOKORBIT_ADMIN_PASSWORD}
+
+reconciler:
+  prune: false
+  interval: 5m
+
+settings:
+  general:
+    allow_registration: false
+    opds_enabled: true
+    max_upload_size_mb: 200
+    audit_retention_days: 90
+  uploadFilePattern: "{title}"
+  invitationLifetimeMinutes: 1440
+  startingPermissions: [library_download]
+  defaultLibraryAccess:
+    - ref: "library:Books"
+  apiKeys:
+    enabled: true
+    maxLifetimeDays: 365
+
+libraries:
+  - name: Books
+    icon: book
+    folders: [/books/ebooks]
+    watch: true
+  - name: Audio
+    icon: headphones
+    folders: [/books/audio]
+
+oidcProviders:
+  - slug: authentik
+    displayName: Authentik
+    enabled: true
+    issuerUri: https://auth.example.com/application/o/bookorbit/
+    clientId: bookorbit
+    clientSecret: {env: OIDC_CLIENT_SECRET}
+    groupMappings:
+      - oidcGroupClaim: admins
+        permissionName: manage_users
+
+email:
+  providers:
+    - name: Mailgun
+      host: smtp.example.com
+      port: 587
+      username: bookorbit
+      password: {env: SMTP_PASSWORD}
+      auth: true
+      ssl: false
+      startTls: true
+      tlsRejectUnauthorized: true
+      isDefault: true
+      isSystemProvider: true
+
+metadata:
+  providers:
+    google:
+      enabled: true
+      apiKey: {env: GOOGLE_BOOKS_API_KEY}
+  global:
+    options:
+      genres:
+        mode: merge
+        blocklist: [fiction]
+  libraries:
+    Books:
+      title:
+        enabled: false
+        providers: [google]
+        mergeStrategy: overwriteIfProvided
+  scoreWeights:
+    title: 11
+
+autoFetch:
+  global:
+    enabled: true
+    triggerOnImport: true
+    conditions:
+      scoreThreshold:
+        enabled: true
+        threshold: 70
+  libraries:
+    Books:
+      enabled: true
+
+libraryDock:
+  settings:
+    autoFinalizeEnabled: true
+    autoFinalizeThreshold: 90
+    autoFinalizeLibraryId:
+      ref: "library:Books"
+    autoFinalizeFolderId:
+      ref: "libraryFolder:Books:/books/ebooks"
+  libraries:
+    Books:
+      folderName: Books
+      targetFolderId:
+        ref: "libraryFolder:Books:/books/ebooks"
+      autoJoin: true
+
+ai:
+  connections:
+    - name: local
+      apiType: openai-chat
+      baseUrl: http://ollama:11434/v1
+      key: {env: AI_API_KEY}
+  slots:
+    fast:
+      connectionId:
+        ref: "aiConnection:local"
+      model: llama3
+  budget:
+    monthlyBudget: 10
+  features:
+    story-guides:
+      limits:
+        maxWords: 300000
+
+bookRequests:
+  automation:
+    autoGrabEnabled: true
+    destinations:
+      ebook:
+        libraryId:
+          ref: "library:Books"
+  indexerManagers:
+    - name: Prowlarr
+      type: prowlarr
+      baseUrl: http://prowlarr:9696
+      credential: {env: PROWLARR_API_KEY}
+      allowPrivateAddress: true
+  downloadClients:
+    - name: qBittorrent
+      adapterType: qbittorrent
+      baseUrl: http://qbittorrent:8080
+      username: admin
+      password: {env: QBITTORRENT_PASSWORD}
+      allowPrivateAddress: true
+      pathMappings:
+        - remotePath: /downloads
+          localPath: /downloads

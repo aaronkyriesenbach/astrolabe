@@ -1,0 +1,34 @@
+---
+name: bookorbit-reconciler-dev
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_USER: bookorbit
+      POSTGRES_PASSWORD: bookorbit-dev-password
+      POSTGRES_DB: bookorbit
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bookorbit -d bookorbit"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  app:
+    image: ${BOOKORBIT_IMAGE:-ghcr.io/bookorbit/bookorbit:3.12.0}
+    init: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${BOOKORBIT_PORT:-13000}:3000"
+    env_file:
+      - app.env
+    environment:
+      APP_URL: http://localhost:${BOOKORBIT_PORT:-13000}
+    tmpfs:
+      - /data
+      - /books
+      - /tmp

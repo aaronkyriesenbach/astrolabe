@@ -1,0 +1,117 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bookorbit-reconciler
+data:
+  config.yml: |
+    server:
+      url: http://127.0.0.1:3000
+      admin:
+        username: admin
+        name: Administrator
+        email: admin@example.com
+    reconciler:
+      prune: false
+    settings:
+      general:
+        allow_registration: false
+    libraries:
+      - name: Books
+        icon: book
+        folders: [/books/ebooks]
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: bookorbit-secrets
+type: Opaque
+stringData:
+  JWT_SECRET: change-me-with-openssl-rand-hex-32
+  SETUP_BOOTSTRAP_TOKEN: change-me-with-openssl-rand-hex-16
+  POSTGRES_PASSWORD: change-me
+  BOOKORBIT_ADMIN_PASSWORD: Change-me-1
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bookorbit
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: bookorbit
+  template:
+    metadata:
+      labels:
+        app: bookorbit
+    spec:
+      containers:
+        - name: bookorbit
+          image: ghcr.io/bookorbit/bookorbit:3.12.0
+          ports:
+            - containerPort: 3000
+          env:
+            - name: POSTGRES_HOST
+              value: postgres
+            - name: POSTGRES_USER
+              value: bookorbit
+            - name: POSTGRES_DB
+              value: bookorbit
+            - name: APP_URL
+              value: https://books.example.com
+          envFrom:
+            - secretRef:
+                name: bookorbit-secrets
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: books
+              mountPath: /books
+        - name: reconciler
+          image: ghcr.io/aaronkyriesenbach/bookorbit-reconciler:latest
+          env:
+            - name: BOOKORBIT_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: bookorbit-secrets
+                  key: BOOKORBIT_ADMIN_PASSWORD
+            - name: BOOKORBIT_SETUP_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: bookorbit-secrets
+                  key: SETUP_BOOTSTRAP_TOKEN
+          ports:
+            - containerPort: 8080
+              name: health
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: health
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            failureThreshold: 10
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: config
+              mountPath: /config
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: bookorbit-reconciler
+        - name: data
+          persistentVolumeClaim:
+            claimName: bookorbit-data
+        - name: books
+          persistentVolumeClaim:
+            claimName: bookorbit-books

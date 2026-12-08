@@ -1,0 +1,65 @@
+---
+name: bookorbit
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-bookorbit}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-bookorbit}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  app:
+    image: ghcr.io/bookorbit/bookorbit:3.12.0
+    restart: unless-stopped
+    init: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER:-bookorbit}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-bookorbit}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+      SETUP_BOOTSTRAP_TOKEN: ${SETUP_BOOTSTRAP_TOKEN:?set SETUP_BOOTSTRAP_TOKEN}
+      APP_URL: ${APP_URL:?set APP_URL}
+      AI_ENCRYPTION_KEY: ${AI_ENCRYPTION_KEY:-}
+      EMAIL_ENCRYPTION_KEY: ${EMAIL_ENCRYPTION_KEY:-}
+      BOOK_REQUEST_ENCRYPTION_KEY: ${BOOK_REQUEST_ENCRYPTION_KEY:-}
+    volumes:
+      - ${BOOKS_HOST_PATH:-./books}:/books
+      - ./data/app:/data
+
+  reconciler:
+    image: ${RECONCILER_IMAGE:-ghcr.io/aaronkyriesenbach/bookorbit-reconciler}
+    restart: unless-stopped
+    depends_on:
+      - app
+    user: "1000:1000"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      BOOKORBIT_URL: http://app:3000
+      BOOKORBIT_ADMIN_PASSWORD: ${BOOKORBIT_ADMIN_PASSWORD:?required}
+      BOOKORBIT_SETUP_TOKEN: ${SETUP_BOOTSTRAP_TOKEN}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-}
+    volumes:
+      - ./config.yml:/config/config.yml:ro
