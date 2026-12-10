@@ -72,7 +72,7 @@ func freshServer(t *testing.T) {
 		resp, err := http.Get(serverURL + "/api/v1/health")
 		if err == nil {
 			ok := resp.StatusCode == http.StatusOK
-			resp.Body.Close()
+			_ = resp.Body.Close()
 			if ok {
 				break
 			}

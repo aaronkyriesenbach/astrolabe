@@ -35,10 +35,10 @@ type Astrolabe struct {
 }
 
 type Config struct {
-	Server     Server
+	Server    Server
 	Astrolabe Astrolabe
-	Sections   jsonv.Object
-	Secrets    []string
+	Sections  jsonv.Object
+	Secrets   []string
 }
 
 type Env func(key string) (string, bool)

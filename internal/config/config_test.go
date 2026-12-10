@@ -92,12 +92,12 @@ func TestEnvOverridesAndFileVariants(t *testing.T) {
 		t.Fatal(err)
 	}
 	env := envFrom(map[string]string{
-		"BOOKORBIT_URL":                 "http://override:1",
-		"BOOKORBIT_ADMIN_USERNAME":      "root",
-		"BOOKORBIT_ADMIN_PASSWORD":      "env-pass",
-		"BOOKORBIT_SETUP_TOKEN_FILE":    path,
-		"ASTROLABE_PRUNE":    "true",
-		"ASTROLABE_INTERVAL": "2m",
+		"BOOKORBIT_URL":              "http://override:1",
+		"BOOKORBIT_ADMIN_USERNAME":   "root",
+		"BOOKORBIT_ADMIN_PASSWORD":   "env-pass",
+		"BOOKORBIT_SETUP_TOKEN_FILE": path,
+		"ASTROLABE_PRUNE":            "true",
+		"ASTROLABE_INTERVAL":         "2m",
 	})
 	cfg, err := Parse([]byte("libraries: []\n"), env)
 	if err != nil {

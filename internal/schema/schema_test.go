@@ -44,7 +44,8 @@ func TestSchemaIsDeterministic(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if string(Generate(snap)) != string(Generate(snap)) {
+	first := string(Generate(snap))
+	if first != string(Generate(snap)) {
 		t.Fatal("schema output must be stable")
 	}
 }

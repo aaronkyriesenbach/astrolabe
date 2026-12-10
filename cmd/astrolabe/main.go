@@ -104,16 +104,16 @@ func (cf *commonFlags) options(log *slog.Logger) (app.Options, error) {
 
 func run(args []string, stdout, stderr io.Writer) int {
 	if len(args) == 0 {
-		fmt.Fprint(stderr, usage)
+		_, _ = fmt.Fprint(stderr, usage)
 		return 64
 	}
 	cmd, rest := args[0], args[1:]
 	switch cmd {
 	case "help", "-h", "--help":
-		fmt.Fprint(stdout, usage)
+		_, _ = fmt.Fprint(stdout, usage)
 		return 0
 	case "version":
-		fmt.Fprintln(stdout, version)
+		_, _ = fmt.Fprintln(stdout, version)
 		return 0
 	case "healthcheck":
 		return healthcheck(rest, stderr)
@@ -122,7 +122,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 	case "validate", "plan", "apply", "run":
 		return runConfigured(cmd, rest, stdout, stderr)
 	default:
-		fmt.Fprintf(stderr, "unknown command %q\n\n%s", cmd, usage)
+		_, _ = fmt.Fprintf(stderr, "unknown command %q\n\n%s", cmd, usage)
 		return 64
 	}
 }
@@ -130,11 +130,11 @@ func run(args []string, stdout, stderr io.Writer) int {
 func printSchema(stdout, stderr io.Writer) int {
 	snap, err := defaults.Embedded()
 	if err != nil {
-		fmt.Fprintln(stderr, "error:", err)
+		_, _ = fmt.Fprintln(stderr, "error:", err)
 		return 1
 	}
 	if _, err := stdout.Write(schema.Generate(snap)); err != nil {
-		fmt.Fprintln(stderr, "error:", err)
+		_, _ = fmt.Fprintln(stderr, "error:", err)
 		return 1
 	}
 	return 0
@@ -154,12 +154,12 @@ func healthcheck(args []string, stderr io.Writer) int {
 	hc := &http.Client{Timeout: 3 * time.Second}
 	resp, err := hc.Get("http://" + target + "/healthz")
 	if err != nil {
-		fmt.Fprintln(stderr, "unhealthy:", err)
+		_, _ = fmt.Fprintln(stderr, "unhealthy:", err)
 		return 1
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode != http.StatusOK {
-		fmt.Fprintln(stderr, "unhealthy: HTTP "+strconv.Itoa(resp.StatusCode))
+		_, _ = fmt.Fprintln(stderr, "unhealthy: HTTP "+strconv.Itoa(resp.StatusCode))
 		return 1
 	}
 	return 0
@@ -173,12 +173,12 @@ func runConfigured(cmd string, args []string, stdout, stderr io.Writer) int {
 	log := newLogger(cf.logFormat, stderr)
 	opts, err := cf.options(log)
 	if err != nil {
-		fmt.Fprintln(stderr, "error:", err)
+		_, _ = fmt.Fprintln(stderr, "error:", err)
 		return 64
 	}
 	snap, err := defaults.Embedded()
 	if err != nil {
-		fmt.Fprintln(stderr, "error:", err)
+		_, _ = fmt.Fprintln(stderr, "error:", err)
 		return 1
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
@@ -196,12 +196,12 @@ func runConfigured(cmd string, args []string, stdout, stderr io.Writer) int {
 		return reportFailure(err, stderr)
 	}
 	if err := app.Validate(cfg, snap, log); err != nil {
-		fmt.Fprintln(stderr, "invalid config:")
-		fmt.Fprintln(stderr, err)
+		_, _ = fmt.Fprintln(stderr, "invalid config:")
+		_, _ = fmt.Fprintln(stderr, err)
 		return 1
 	}
 	if cmd == "validate" {
-		fmt.Fprintln(stdout, "config is valid")
+		_, _ = fmt.Fprintln(stdout, "config is valid")
 		return 0
 	}
 
@@ -210,7 +210,7 @@ func runConfigured(cmd string, args []string, stdout, stderr io.Writer) int {
 	if err != nil {
 		return reportFailure(err, stderr)
 	}
-	app.PrintReport(report, cfg.Secrets, func(line string) { fmt.Fprintln(stdout, line) })
+	app.PrintReport(report, cfg.Secrets, func(line string) { _, _ = fmt.Fprintln(stdout, line) })
 	if len(report.Failed) > 0 {
 		return 1
 	}
@@ -223,9 +223,9 @@ func runConfigured(cmd string, args []string, stdout, stderr io.Writer) int {
 func reportFailure(err error, stderr io.Writer) int {
 	switch {
 	case errors.Is(err, client.ErrInvalidCredentials):
-		fmt.Fprintln(stderr, "error:", err, "(not retrying: repeated failures lock the account for 15 minutes)")
+		_, _ = fmt.Fprintln(stderr, "error:", err, "(not retrying: repeated failures lock the account for 15 minutes)")
 	default:
-		fmt.Fprintln(stderr, "error:", err)
+		_, _ = fmt.Fprintln(stderr, "error:", err)
 	}
 	return 1
 }

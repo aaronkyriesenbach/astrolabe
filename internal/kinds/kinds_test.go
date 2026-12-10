@@ -1,6 +1,7 @@
 package kinds
 
 import (
+	"context"
 	"testing"
 
 	"github.com/aaronkyriesenbach/astrolabe/internal/jsonv"
@@ -67,19 +68,19 @@ func TestOIDCReorderOnlyWhenOrderDiffers(t *testing.T) {
 		}
 		return out
 	}
-	same, err := oidcReorder(nil, nil, []string{"a", "b"}, observed("a", "b"), false)
+	same, err := oidcReorder(context.Background(), nil, []string{"a", "b"}, observed("a", "b"), false)
 	if err != nil || len(same) != 0 {
 		t.Fatalf("in-sync providers must not be reordered: %v %v", same, err)
 	}
-	swapped, err := oidcReorder(nil, nil, []string{"b", "a"}, observed("a", "b"), false)
+	swapped, err := oidcReorder(context.Background(), nil, []string{"b", "a"}, observed("a", "b"), false)
 	if err != nil || len(swapped) != 1 {
 		t.Fatalf("a swapped order must be reordered: %v %v", swapped, err)
 	}
-	created, err := oidcReorder(nil, nil, []string{"a", "b"}, observed("a"), true)
+	created, err := oidcReorder(context.Background(), nil, []string{"a", "b"}, observed("a"), true)
 	if err != nil || len(created) != 1 {
 		t.Fatalf("a newly created provider must be placed: %v %v", created, err)
 	}
-	single, err := oidcReorder(nil, nil, []string{"a"}, observed("a"), true)
+	single, err := oidcReorder(context.Background(), nil, []string{"a"}, observed("a"), true)
 	if err != nil || len(single) != 0 {
 		t.Fatalf("a single provider needs no ordering: %v %v", single, err)
 	}

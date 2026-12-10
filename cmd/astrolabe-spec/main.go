@@ -30,7 +30,7 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode != http.StatusOK {
 		return fmt.Errorf("GET /api/docs-json returned HTTP %d (is SWAGGER_ENABLED=true?)", resp.StatusCode)
 	}

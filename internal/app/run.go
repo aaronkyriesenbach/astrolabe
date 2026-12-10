@@ -62,11 +62,11 @@ func (h *Health) Handler() http.Handler {
 		if h.healthy {
 			up = 1
 		}
-		fmt.Fprintf(w, "astrolabe_up %d\n", up)
-		fmt.Fprintf(w, "astrolabe_cycles_total %d\n", h.cycles)
-		fmt.Fprintf(w, "astrolabe_last_drift %d\n", h.lastDrift)
-		fmt.Fprintf(w, "astrolabe_last_errors %d\n", h.lastErrors)
-		fmt.Fprintf(w, "astrolabe_last_success_timestamp_seconds %d\n", h.lastSuccess.Unix())
+		_, _ = fmt.Fprintf(w, "astrolabe_up %d\n", up)
+		_, _ = fmt.Fprintf(w, "astrolabe_cycles_total %d\n", h.cycles)
+		_, _ = fmt.Fprintf(w, "astrolabe_last_drift %d\n", h.lastDrift)
+		_, _ = fmt.Fprintf(w, "astrolabe_last_errors %d\n", h.lastErrors)
+		_, _ = fmt.Fprintf(w, "astrolabe_last_success_timestamp_seconds %d\n", h.lastSuccess.Unix())
 	})
 	return mux
 }

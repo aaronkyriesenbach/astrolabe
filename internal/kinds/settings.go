@@ -33,14 +33,6 @@ func getArray(ctx context.Context, rt *engine.Runtime, path string) (jsonv.Array
 	return arr, nil
 }
 
-func field(obj jsonv.Object, keys ...string) jsonv.Value {
-	v, ok := jsonv.Get(obj, keys...)
-	if !ok {
-		return jsonv.Null{}
-	}
-	return v
-}
-
 type valueType int
 
 const (

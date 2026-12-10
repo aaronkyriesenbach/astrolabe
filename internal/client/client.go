@@ -168,7 +168,7 @@ func (c *Client) once(ctx context.Context, method, path string, body jsonv.Value
 	if err != nil {
 		return nil, err
 	}
-	defer res.Body.Close()
+	defer func() { _ = res.Body.Close() }()
 	data, err := io.ReadAll(io.LimitReader(res.Body, 64<<20))
 	if err != nil {
 		return nil, err

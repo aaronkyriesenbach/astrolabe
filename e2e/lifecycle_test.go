@@ -349,12 +349,3 @@ func TestLifecycle(t *testing.T) {
 		}
 	})
 }
-
-func removeBlock(doc, startMarker, endMarker string) string {
-	start := strings.Index(doc, startMarker)
-	end := strings.Index(doc, endMarker)
-	if start < 0 || end < 0 || end < start {
-		return doc
-	}
-	return doc[:start] + doc[end:]
-}
