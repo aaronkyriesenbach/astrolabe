@@ -1,4 +1,4 @@
-module github.com/aaronkyriesenbach/bookorbit-reconciler
+module github.com/aaronkyriesenbach/astrolabe
 
 go 1.26.10
 

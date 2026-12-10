@@ -12,12 +12,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/client"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/config"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/defaults"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/engine"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/jsonv"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/kinds"
+	"github.com/aaronkyriesenbach/astrolabe/internal/client"
+	"github.com/aaronkyriesenbach/astrolabe/internal/config"
+	"github.com/aaronkyriesenbach/astrolabe/internal/defaults"
+	"github.com/aaronkyriesenbach/astrolabe/internal/engine"
+	"github.com/aaronkyriesenbach/astrolabe/internal/jsonv"
+	"github.com/aaronkyriesenbach/astrolabe/internal/kinds"
 )
 
 var LockoutCooldown = 16 * time.Minute
@@ -43,7 +43,7 @@ func Load(opts Options) (*config.Config, error) {
 		return nil, err
 	}
 	if opts.Prune != nil {
-		cfg.Reconciler.Prune = *opts.Prune
+		cfg.Astrolabe.Prune = *opts.Prune
 	}
 	return cfg, nil
 }
@@ -162,11 +162,11 @@ func (r *Reconciler) checkVersion(serverVersion string) error {
 	}
 	switch {
 	case smaj != bmaj:
-		if r.cfg.Reconciler.AllowVersionSkew {
+		if r.cfg.Astrolabe.AllowVersionSkew {
 			r.log.Warn("server major version differs from the one this build targets", "server", serverVersion, "built_for", r.snap.Version)
 			return nil
 		}
-		return fmt.Errorf("server %s is a different major version than this build targets (%s); set reconciler.allowVersionSkew to proceed", serverVersion, r.snap.Version)
+		return fmt.Errorf("server %s is a different major version than this build targets (%s); set astrolabe.allowVersionSkew to proceed", serverVersion, r.snap.Version)
 	case smin != bmin:
 		r.log.Warn("server minor version differs from the one this build targets", "server", serverVersion, "built_for", r.snap.Version)
 	}
@@ -183,7 +183,7 @@ func (r *Reconciler) Prepare(ctx context.Context, dryRun bool) (bool, error) {
 		Name:         admin.Name,
 		Email:        admin.Email,
 		SetupToken:   r.cfg.Server.SetupToken,
-		ReadyTimeout: r.cfg.Reconciler.ReadyTimeout,
+		ReadyTimeout: r.cfg.Astrolabe.ReadyTimeout,
 		DryRun:       dryRun,
 	})
 	if err != nil {
@@ -223,7 +223,7 @@ func (r *Reconciler) Cycle(ctx context.Context, apply bool) (*engine.Report, err
 		}, nil
 	}
 	r.rt.Apply = apply
-	r.rt.Prune = r.cfg.Reconciler.Prune
+	r.rt.Prune = r.cfg.Astrolabe.Prune
 	r.rt.FirstPass = r.firstPass
 	r.rt.Refs.Invalidate()
 	report, err := engine.Reconcile(ctx, r.rt, kinds.All(), r.cfg.Sections)

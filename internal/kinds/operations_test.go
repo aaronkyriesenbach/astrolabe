@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/defaults"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/jsonv"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/kinds"
+	"github.com/aaronkyriesenbach/astrolabe/internal/defaults"
+	"github.com/aaronkyriesenbach/astrolabe/internal/jsonv"
+	"github.com/aaronkyriesenbach/astrolabe/internal/kinds"
 )
 
 func loadSpec(t *testing.T) jsonv.Object {

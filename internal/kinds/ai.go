@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/engine"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/jsonv"
+	"github.com/aaronkyriesenbach/astrolabe/internal/engine"
+	"github.com/aaronkyriesenbach/astrolabe/internal/jsonv"
 )
 
 func aiSettings(ctx context.Context, rt *engine.Runtime) (jsonv.Object, error) {

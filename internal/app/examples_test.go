@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/config"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/defaults"
+	"github.com/aaronkyriesenbach/astrolabe/internal/config"
+	"github.com/aaronkyriesenbach/astrolabe/internal/defaults"
 )
 
 func TestExampleConfigsAreValid(t *testing.T) {
@@ -18,7 +18,7 @@ func TestExampleConfigsAreValid(t *testing.T) {
 	}
 	ignored := map[string]bool{
 		"BOOKORBIT_URL": true, "BOOKORBIT_ADMIN_USERNAME": true, "BOOKORBIT_ADMIN_NAME": true,
-		"BOOKORBIT_ADMIN_EMAIL": true, "BOOKORBIT_RECONCILER_PRUNE": true, "BOOKORBIT_RECONCILER_INTERVAL": true,
+		"BOOKORBIT_ADMIN_EMAIL": true, "ASTROLABE_PRUNE": true, "ASTROLABE_INTERVAL": true,
 	}
 	anyEnv := func(key string) (string, bool) {
 		if ignored[key] || strings.HasSuffix(key, "_FILE") {

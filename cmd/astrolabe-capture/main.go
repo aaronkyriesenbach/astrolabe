@@ -10,11 +10,11 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/client"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/defaults"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/engine"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/jsonv"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/kinds"
+	"github.com/aaronkyriesenbach/astrolabe/internal/client"
+	"github.com/aaronkyriesenbach/astrolabe/internal/defaults"
+	"github.com/aaronkyriesenbach/astrolabe/internal/engine"
+	"github.com/aaronkyriesenbach/astrolabe/internal/jsonv"
+	"github.com/aaronkyriesenbach/astrolabe/internal/kinds"
 )
 
 func main() {

@@ -3,10 +3,10 @@ package schema
 import (
 	"sort"
 
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/defaults"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/engine"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/jsonv"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/kinds"
+	"github.com/aaronkyriesenbach/astrolabe/internal/defaults"
+	"github.com/aaronkyriesenbach/astrolabe/internal/engine"
+	"github.com/aaronkyriesenbach/astrolabe/internal/jsonv"
+	"github.com/aaronkyriesenbach/astrolabe/internal/kinds"
 )
 
 func typed(t string) jsonv.Object {
@@ -153,11 +153,11 @@ func insert(root jsonv.Object, path []string, schema jsonv.Object) {
 func Generate(snap defaults.Snapshot) []byte {
 	root := jsonv.Object{
 		"$schema":     jsonv.String("https://json-schema.org/draft/2020-12/schema"),
-		"title":       jsonv.String("bookorbit-reconciler configuration"),
+		"title":       jsonv.String("astrolabe configuration"),
 		"type":        jsonv.String("object"),
 		"$defs":       defs(),
-		"properties":  jsonv.Object{"server": serverSchema(), "reconciler": reconcilerSchema()},
-		"description": jsonv.String("Sections that are absent are not managed. Sections that are present are fully managed: omitted fields are reset to the server defaults and, with reconciler.prune, extra resources are deleted."),
+		"properties":  jsonv.Object{"server": serverSchema(), "astrolabe": astrolabeSchema()},
+		"description": jsonv.String("Sections that are absent are not managed. Sections that are present are fully managed: omitted fields are reset to the server defaults and, with astrolabe.prune, extra resources are deleted."),
 	}
 	root["additionalProperties"] = jsonv.Bool(false)
 	for _, k := range kinds.All() {
@@ -196,7 +196,7 @@ func serverSchema() jsonv.Object {
 	return out
 }
 
-func reconcilerSchema() jsonv.Object {
+func astrolabeSchema() jsonv.Object {
 	out := typed("object")
 	out["additionalProperties"] = jsonv.Bool(false)
 	out["properties"] = jsonv.Object{

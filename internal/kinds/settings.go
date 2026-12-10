@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/engine"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/jsonv"
+	"github.com/aaronkyriesenbach/astrolabe/internal/engine"
+	"github.com/aaronkyriesenbach/astrolabe/internal/jsonv"
 )
 
 func getObject(ctx context.Context, rt *engine.Runtime, path string) (jsonv.Object, error) {

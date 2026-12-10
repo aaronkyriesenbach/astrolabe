@@ -14,11 +14,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/app"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/config"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/defaults"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/engine"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/jsonv"
+	"github.com/aaronkyriesenbach/astrolabe/internal/app"
+	"github.com/aaronkyriesenbach/astrolabe/internal/config"
+	"github.com/aaronkyriesenbach/astrolabe/internal/defaults"
+	"github.com/aaronkyriesenbach/astrolabe/internal/engine"
+	"github.com/aaronkyriesenbach/astrolabe/internal/jsonv"
 )
 
 const (
@@ -39,8 +39,8 @@ func TestMain(m *testing.M) {
 		fmt.Println(err)
 		os.Exit(1)
 	}
-	binaryPath = filepath.Join(dir, "bookorbit-reconciler")
-	build := exec.Command("go", "build", "-o", binaryPath, "../cmd/bookorbit-reconciler")
+	binaryPath = filepath.Join(dir, "astrolabe")
+	build := exec.Command("go", "build", "-o", binaryPath, "../cmd/astrolabe")
 	build.Stderr = os.Stderr
 	if err := build.Run(); err != nil {
 		fmt.Println("build failed:", err)
@@ -164,7 +164,7 @@ func (s *session) cycleMutated(configYAML string, mutate func(sections jsonv.Obj
 
 func (s *session) run(cfg *config.Config, apply, prune bool) *engine.Report {
 	s.t.Helper()
-	cfg.Reconciler.Prune = prune
+	cfg.Astrolabe.Prune = prune
 	s.rec.SetConfig(cfg)
 	report, err := s.rec.Cycle(context.Background(), apply)
 	if err != nil {

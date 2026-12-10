@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/jsonv"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/kinds"
+	"github.com/aaronkyriesenbach/astrolabe/internal/jsonv"
+	"github.com/aaronkyriesenbach/astrolabe/internal/kinds"
 )
 
 func main() {

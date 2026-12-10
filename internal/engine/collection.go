@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/jsonv"
+	"github.com/aaronkyriesenbach/astrolabe/internal/jsonv"
 )
 
 type IDBox struct {

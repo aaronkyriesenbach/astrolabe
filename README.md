@@ -1,4 +1,4 @@
-# bookorbit-reconciler
+# astrolabe
 
 Declarative configuration for [BookOrbit](https://github.com/bookorbit/bookorbit).
 A small static Go binary reads one YAML file and reconciles a running
@@ -29,15 +29,15 @@ libraries:
 ```sh
 docker run --rm -v ./config.yml:/config/config.yml:ro \
   -e SETUP_BOOTSTRAP_TOKEN -e BOOKORBIT_ADMIN_PASSWORD \
-  bookorbit-reconciler apply
+  astrolabe apply
 ```
 
 Working examples: [`deploy/compose`](deploy/compose) (BookOrbit, Postgres and
-the reconciler), [`deploy/kubernetes`](deploy/kubernetes) (a pod with the
-reconciler as a sidecar) and [`deploy/example-full.yml`](deploy/example-full.yml)
+astrolabe), [`deploy/kubernetes`](deploy/kubernetes) (a pod with the
+astrolabe as a sidecar) and [`deploy/example-full.yml`](deploy/example-full.yml)
 (every supported section). A JSON Schema for editors is in
 [`schema/config.schema.json`](schema/config.schema.json), and
-`bookorbit-reconciler schema` prints it.
+`astrolabe schema` prints it.
 
 ## Commands
 
@@ -53,7 +53,7 @@ reconciler as a sidecar) and [`deploy/example-full.yml`](deploy/example-full.yml
 Flags: `-config` (default `$BOOKORBIT_CONFIG` or `/config/config.yml`),
 `-prune` / `-no-prune`, `-log-format json|text`, `-health-addr`.
 
-`run` reconciles every `reconciler.interval` (default 5m), immediately on
+`run` reconciles every `astrolabe.interval` (default 5m), immediately on
 `SIGHUP`, and re-reads the config file before every cycle, so editing the file
 is enough. An invalid edit is logged and the previous config stays in force.
 `/healthz` (and `/metrics`, Prometheus text format) are served on
@@ -61,25 +61,25 @@ is enough. An invalid edit is logged and the previous config stays in force.
 
 ## Headless bootstrap
 
-On a server with no users, the reconciler creates the first administrator with
+On a server with no users, astrolabe creates the first administrator with
 `POST /auth/setup` using the same `SETUP_BOOTSTRAP_TOKEN` the server was
 started with, then continues with that session. Give both containers the same
 token and it needs nothing else. Setup is atomic server-side, so concurrent or
-restarted reconcilers are safe: a 409 is treated as "already set up" and it
+restarted instances are safe: a 409 is treated as "already set up" and it
 logs in instead. `plan` never creates the administrator; it reports
 `create server/admin`.
 
 Requirements and guard rails:
 
 - Local password login must be enabled on the server (`DISABLE_LOCAL_AUTH`
-  unset). The reconciler checks `login-options` and says so otherwise.
+  unset). The astrolabe checks `login-options` and says so otherwise.
 - A failed login is never retried: five failures lock the account for 15
-  minutes. In `run` mode the reconciler then sleeps for 16 minutes before
+  minutes. In `run` mode astrolabe then sleeps for 16 minutes before
   exiting, so a restart loop cannot keep the account locked.
 - The administrator is an ordinary superuser, visible in the UI and in the
   audit log.
 - Several settings and the AI admin API refuse API keys, which is why the
-  reconciler uses a login session.
+  astrolabe uses a login session.
 
 ## Semantics
 
@@ -92,7 +92,7 @@ guessed: `internal/defaults` holds a snapshot captured from a fresh server
 (see [Updating](#updating-for-a-new-bookorbit-release)). Nested objects are
 merged over their defaults key by key; lists are replaced.
 
-**Prune.** `reconciler.prune` (or `BOOKORBIT_RECONCILER_PRUNE`, or `-prune`) is
+**Prune.** `astrolabe.prune` (or `ASTROLABE_PRUNE`, or `-prune`) is
 a single global switch and is **off by default**. Off: resources that are on
 the server but not in the file are listed as `unmanaged` and left alone. On:
 they are deleted, always, in every managed section. Resources that exist but
@@ -113,11 +113,11 @@ section has been applied.
 **Secrets.** Any value can be `{env: NAME}` or `{file: /path}`. The `server`
 block also reads `BOOKORBIT_URL`, `BOOKORBIT_ADMIN_USERNAME`,
 `BOOKORBIT_ADMIN_NAME`, `BOOKORBIT_ADMIN_EMAIL`, `BOOKORBIT_ADMIN_PASSWORD`,
-`BOOKORBIT_SETUP_TOKEN` (the last two also as `..._FILE`) and the reconciler
-block reads `BOOKORBIT_RECONCILER_PRUNE` / `BOOKORBIT_RECONCILER_INTERVAL`.
+`BOOKORBIT_SETUP_TOKEN` (the last two also as `..._FILE`) and astrolabe
+block reads `ASTROLABE_PRUNE` / `ASTROLABE_INTERVAL`.
 Logs redact every secret value.
 
-BookOrbit returns most secrets only as "is set" flags. The reconciler writes a
+BookOrbit returns most secrets only as "is set" flags. The astrolabe writes a
 secret when it creates the resource, whenever the resource changes, when the
 server reports none is set, when the value changes in a running process and
 once after every start. It cannot detect a secret changed behind its back in
@@ -150,12 +150,12 @@ called.
 ## Updating for a new BookOrbit release
 
 The published server image does not describe request bodies in its OpenAPI
-document (the schemas are empty), so the reconciler cannot be generated from
+document (the schemas are empty), so astrolabe cannot be generated from
 it. It uses the spec for what it does contain, and learns the rest from a
 running server:
 
 1. `make spec` boots a pinned server, downloads `/api/docs-json` and stores the
-   operations the reconciler uses in `openapi/bookorbit.json`. A unit test
+   operations astrolabe uses in `openapi/bookorbit.json`. A unit test
    fails if a used endpoint disappears or is renamed.
 2. `make snapshot` boots a fresh server and captures the default of every
    managed field into `internal/defaults/data.go`. Field names come from the
@@ -165,9 +165,9 @@ running server:
 3. `make e2e` runs the full lifecycle against a real server.
 
 Change `BOOKORBIT_IMAGE` (default `ghcr.io/bookorbit/bookorbit:3.12.0`) to
-target another release. At run time the reconciler warns when the server's
+target another release. At run time astrolabe warns when the server's
 minor version differs from the snapshot and refuses a different major version
-unless `reconciler.allowVersionSkew` is set.
+unless `astrolabe.allowVersionSkew` is set.
 
 ## Development
 
@@ -191,7 +191,7 @@ references, ordering), `internal/kinds` (one definition per managed section),
 ## Server behaviour worth knowing
 
 - `GET /app-settings/oidc/providers` returns client secrets in clear text
-  (the single-provider endpoint masks them). The reconciler uses this to compare
+  (the single-provider endpoint masks them). The astrolabe uses this to compare
   them, and will rewrite the secret on every cycle if upstream ever masks it.
 - Download clients, indexer managers and indexers must resolve and, unless
   `allowPrivateAddress: true`, be public addresses. The server checks this when

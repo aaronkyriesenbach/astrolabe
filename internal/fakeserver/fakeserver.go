@@ -10,7 +10,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/jsonv"
+	"github.com/aaronkyriesenbach/astrolabe/internal/jsonv"
 )
 
 type Server struct {

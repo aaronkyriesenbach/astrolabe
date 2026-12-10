@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/jsonv"
+	"github.com/aaronkyriesenbach/astrolabe/internal/jsonv"
 )
 
 const daemonConfig = `
@@ -25,7 +25,7 @@ server:
     name: Admin
     email: admin@example.com
     password: Sup3rSecretPw
-reconciler:
+astrolabe:
   interval: 1s
 settings:
   general:
@@ -106,7 +106,7 @@ func TestDaemonReconcilesContinuously(t *testing.T) {
 	if status, _ := httpBody("http://127.0.0.1:18080/healthz"); status != http.StatusOK {
 		t.Fatalf("healthz returned %d", status)
 	}
-	if _, metrics := httpBody("http://127.0.0.1:18080/metrics"); !strings.Contains(metrics, "bookorbit_reconciler_up 1") {
+	if _, metrics := httpBody("http://127.0.0.1:18080/metrics"); !strings.Contains(metrics, "astrolabe_up 1") {
 		t.Fatalf("unexpected metrics:\n%s", metrics)
 	}
 	health := exec.Command(binaryPath, "healthcheck", "-addr", "127.0.0.1:18080")

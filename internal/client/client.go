@@ -14,7 +14,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/jsonv"
+	"github.com/aaronkyriesenbach/astrolabe/internal/jsonv"
 )
 
 const apiPrefix = "/api/v1"

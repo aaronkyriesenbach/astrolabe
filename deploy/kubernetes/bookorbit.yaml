@@ -2,7 +2,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: bookorbit-reconciler
+  name: astrolabe
 data:
   config.yml: |
     server:
@@ -11,7 +11,7 @@ data:
         username: admin
         name: Administrator
         email: admin@example.com
-    reconciler:
+    astrolabe:
       prune: false
     settings:
       general:
@@ -70,8 +70,8 @@ spec:
               mountPath: /data
             - name: books
               mountPath: /books
-        - name: reconciler
-          image: ghcr.io/aaronkyriesenbach/bookorbit-reconciler:latest
+        - name: astrolabe
+          image: ghcr.io/aaronkyriesenbach/astrolabe:latest
           env:
             - name: BOOKORBIT_ADMIN_PASSWORD
               valueFrom:
@@ -108,7 +108,7 @@ spec:
       volumes:
         - name: config
           configMap:
-            name: bookorbit-reconciler
+            name: astrolabe
         - name: data
           persistentVolumeClaim:
             claimName: bookorbit-data

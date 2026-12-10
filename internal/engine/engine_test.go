@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/client"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/engine"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/fakeserver"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/jsonv"
+	"github.com/aaronkyriesenbach/astrolabe/internal/client"
+	"github.com/aaronkyriesenbach/astrolabe/internal/engine"
+	"github.com/aaronkyriesenbach/astrolabe/internal/fakeserver"
+	"github.com/aaronkyriesenbach/astrolabe/internal/jsonv"
 )
 
 func parse(t *testing.T, doc string) jsonv.Value {

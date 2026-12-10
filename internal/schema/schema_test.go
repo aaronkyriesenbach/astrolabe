@@ -3,8 +3,8 @@ package schema
 import (
 	"testing"
 
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/defaults"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/jsonv"
+	"github.com/aaronkyriesenbach/astrolabe/internal/defaults"
+	"github.com/aaronkyriesenbach/astrolabe/internal/jsonv"
 )
 
 func generated(t *testing.T) jsonv.Object {
@@ -24,7 +24,7 @@ func TestSchemaCoversEverySection(t *testing.T) {
 	root := generated(t)
 	for _, path := range [][]string{
 		{"properties", "server"},
-		{"properties", "reconciler"},
+		{"properties", "astrolabe"},
 		{"properties", "libraries"},
 		{"properties", "oidcProviders"},
 		{"properties", "settings", "properties", "general"},

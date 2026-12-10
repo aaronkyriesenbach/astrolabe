@@ -1,12 +1,12 @@
 VERSION ?= dev
-IMAGE ?= bookorbit-reconciler:$(VERSION)
+IMAGE ?= astrolabe:$(VERSION)
 
 .PHONY: build test vet fmt image e2e up down spec snapshot schema all clean
 
 all: fmt vet test build
 
 build:
-	CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.version=$(VERSION)" -o bin/bookorbit-reconciler ./cmd/bookorbit-reconciler
+	CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.version=$(VERSION)" -o bin/astrolabe ./cmd/astrolabe
 
 test:
 	go test ./...
@@ -30,14 +30,14 @@ e2e:
 	BOOKORBIT_E2E=1 go test ./e2e/ -count=1 -timeout 25m -v
 
 spec: up
-	go run ./cmd/bookorbit-spec
+	go run ./cmd/astrolabe-spec
 
 snapshot: up
-	go run ./cmd/bookorbit-capture
+	go run ./cmd/astrolabe-capture
 	$(MAKE) schema
 
 schema: build
-	./bin/bookorbit-reconciler schema > schema/config.schema.json
+	./bin/astrolabe schema > schema/config.schema.json
 
 clean:
 	rm -rf bin

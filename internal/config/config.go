@@ -11,7 +11,7 @@ import (
 
 	"sigs.k8s.io/yaml"
 
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/jsonv"
+	"github.com/aaronkyriesenbach/astrolabe/internal/jsonv"
 )
 
 type Admin struct {
@@ -27,7 +27,7 @@ type Server struct {
 	SetupToken string
 }
 
-type Reconciler struct {
+type Astrolabe struct {
 	Prune            bool
 	Interval         time.Duration
 	ReadyTimeout     time.Duration
@@ -36,7 +36,7 @@ type Reconciler struct {
 
 type Config struct {
 	Server     Server
-	Reconciler Reconciler
+	Astrolabe Astrolabe
 	Sections   jsonv.Object
 	Secrets    []string
 }
@@ -83,7 +83,7 @@ func Parse(data []byte, env Env) (*Config, error) {
 	cfg := &Config{Sections: jsonv.Object{}, Secrets: resolver.values()}
 	for k, v := range root {
 		switch k {
-		case "server", "reconciler":
+		case "server", "astrolabe":
 		default:
 			cfg.Sections[k] = v
 		}
@@ -91,7 +91,7 @@ func Parse(data []byte, env Env) (*Config, error) {
 	if err := cfg.readServer(root["server"]); err != nil {
 		return nil, err
 	}
-	if err := cfg.readReconciler(root["reconciler"]); err != nil {
+	if err := cfg.readAstrolabe(root["astrolabe"]); err != nil {
 		return nil, err
 	}
 	if err := cfg.applyEnv(env); err != nil {
@@ -152,43 +152,43 @@ func (c *Config) readServer(v jsonv.Value) error {
 	return nil
 }
 
-func (c *Config) readReconciler(v jsonv.Value) error {
-	c.Reconciler = Reconciler{Interval: defaultInterval, ReadyTimeout: defaultReadyTimeout}
+func (c *Config) readAstrolabe(v jsonv.Value) error {
+	c.Astrolabe = Astrolabe{Interval: defaultInterval, ReadyTimeout: defaultReadyTimeout}
 	if v == nil {
 		return nil
 	}
 	obj, ok := v.(jsonv.Object)
 	if !ok {
-		return errors.New("reconciler must be a mapping")
+		return errors.New("astrolabe must be a mapping")
 	}
 	for _, k := range jsonv.Keys(obj) {
 		switch k {
 		case "prune":
 			b, ok := obj[k].(jsonv.Bool)
 			if !ok {
-				return errors.New("reconciler.prune must be a boolean")
+				return errors.New("astrolabe.prune must be a boolean")
 			}
-			c.Reconciler.Prune = bool(b)
+			c.Astrolabe.Prune = bool(b)
 		case "allowVersionSkew":
 			b, ok := obj[k].(jsonv.Bool)
 			if !ok {
-				return errors.New("reconciler.allowVersionSkew must be a boolean")
+				return errors.New("astrolabe.allowVersionSkew must be a boolean")
 			}
-			c.Reconciler.AllowVersionSkew = bool(b)
+			c.Astrolabe.AllowVersionSkew = bool(b)
 		case "interval":
 			d, err := time.ParseDuration(stringOf(obj[k]))
 			if err != nil {
-				return fmt.Errorf("reconciler.interval: %w", err)
+				return fmt.Errorf("astrolabe.interval: %w", err)
 			}
-			c.Reconciler.Interval = d
+			c.Astrolabe.Interval = d
 		case "readyTimeout":
 			d, err := time.ParseDuration(stringOf(obj[k]))
 			if err != nil {
-				return fmt.Errorf("reconciler.readyTimeout: %w", err)
+				return fmt.Errorf("astrolabe.readyTimeout: %w", err)
 			}
-			c.Reconciler.ReadyTimeout = d
+			c.Astrolabe.ReadyTimeout = d
 		default:
-			return fmt.Errorf("unknown field reconciler.%s", k)
+			return fmt.Errorf("unknown field astrolabe.%s", k)
 		}
 	}
 	return nil
@@ -223,19 +223,19 @@ func (c *Config) applyEnv(env Env) error {
 	if err := setSecret("BOOKORBIT_SETUP_TOKEN", &c.Server.SetupToken); err != nil {
 		return err
 	}
-	if v, ok := env("BOOKORBIT_RECONCILER_PRUNE"); ok && v != "" {
+	if v, ok := env("ASTROLABE_PRUNE"); ok && v != "" {
 		b, err := strconv.ParseBool(v)
 		if err != nil {
-			return fmt.Errorf("BOOKORBIT_RECONCILER_PRUNE: %w", err)
+			return fmt.Errorf("ASTROLABE_PRUNE: %w", err)
 		}
-		c.Reconciler.Prune = b
+		c.Astrolabe.Prune = b
 	}
-	if v, ok := env("BOOKORBIT_RECONCILER_INTERVAL"); ok && v != "" {
+	if v, ok := env("ASTROLABE_INTERVAL"); ok && v != "" {
 		d, err := time.ParseDuration(v)
 		if err != nil {
-			return fmt.Errorf("BOOKORBIT_RECONCILER_INTERVAL: %w", err)
+			return fmt.Errorf("ASTROLABE_INTERVAL: %w", err)
 		}
-		c.Reconciler.Interval = d
+		c.Astrolabe.Interval = d
 	}
 	return nil
 }

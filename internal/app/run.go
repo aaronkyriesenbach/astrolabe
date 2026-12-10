@@ -12,9 +12,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/client"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/config"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/defaults"
+	"github.com/aaronkyriesenbach/astrolabe/internal/client"
+	"github.com/aaronkyriesenbach/astrolabe/internal/config"
+	"github.com/aaronkyriesenbach/astrolabe/internal/defaults"
 )
 
 type Health struct {
@@ -62,11 +62,11 @@ func (h *Health) Handler() http.Handler {
 		if h.healthy {
 			up = 1
 		}
-		fmt.Fprintf(w, "bookorbit_reconciler_up %d\n", up)
-		fmt.Fprintf(w, "bookorbit_reconciler_cycles_total %d\n", h.cycles)
-		fmt.Fprintf(w, "bookorbit_reconciler_last_drift %d\n", h.lastDrift)
-		fmt.Fprintf(w, "bookorbit_reconciler_last_errors %d\n", h.lastErrors)
-		fmt.Fprintf(w, "bookorbit_reconciler_last_success_timestamp_seconds %d\n", h.lastSuccess.Unix())
+		fmt.Fprintf(w, "astrolabe_up %d\n", up)
+		fmt.Fprintf(w, "astrolabe_cycles_total %d\n", h.cycles)
+		fmt.Fprintf(w, "astrolabe_last_drift %d\n", h.lastDrift)
+		fmt.Fprintf(w, "astrolabe_last_errors %d\n", h.lastErrors)
+		fmt.Fprintf(w, "astrolabe_last_success_timestamp_seconds %d\n", h.lastSuccess.Unix())
 	})
 	return mux
 }
@@ -120,7 +120,7 @@ func Run(ctx context.Context, opts Options, snap defaults.Snapshot, healthAddr s
 			return nil
 		case <-hup:
 			log.Info("SIGHUP received; reconciling now")
-		case <-time.After(cfg.Reconciler.Interval):
+		case <-time.After(cfg.Astrolabe.Interval):
 		}
 		next, err := Load(opts)
 		if err != nil {

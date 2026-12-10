@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/engine"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/jsonv"
+	"github.com/aaronkyriesenbach/astrolabe/internal/engine"
+	"github.com/aaronkyriesenbach/astrolabe/internal/jsonv"
 )
 
 func overridesBody(key string) func(ctx context.Context, rt *engine.Runtime, id jsonv.Value, name string, body jsonv.Object) error {

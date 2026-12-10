@@ -10,14 +10,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/client"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/defaults"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/fakeserver"
+	"github.com/aaronkyriesenbach/astrolabe/internal/client"
+	"github.com/aaronkyriesenbach/astrolabe/internal/defaults"
+	"github.com/aaronkyriesenbach/astrolabe/internal/fakeserver"
 )
 
 func writeConfig(t *testing.T, url, password string) string {
 	t.Helper()
-	doc := "server:\n  url: " + url + "\n  admin:\n    username: admin\n    password: " + password + "\nreconciler:\n  interval: 50ms\n"
+	doc := "server:\n  url: " + url + "\n  admin:\n    username: admin\n    password: " + password + "\nastrolabe:\n  interval: 50ms\n"
 	path := filepath.Join(t.TempDir(), "config.yml")
 	if err := os.WriteFile(path, []byte(doc), 0o600); err != nil {
 		t.Fatal(err)

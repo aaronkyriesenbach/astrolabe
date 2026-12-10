@@ -7,7 +7,7 @@ server:
     email: admin@example.com
     password: {env: BOOKORBIT_ADMIN_PASSWORD}
 
-reconciler:
+astrolabe:
   prune: false
   interval: 5m
 

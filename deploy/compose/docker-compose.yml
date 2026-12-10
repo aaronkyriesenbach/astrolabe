@@ -45,8 +45,8 @@ services:
       - ${BOOKS_HOST_PATH:-./books}:/books
       - ./data/app:/data
 
-  reconciler:
-    image: ${RECONCILER_IMAGE:-ghcr.io/aaronkyriesenbach/bookorbit-reconciler}
+  astrolabe:
+    image: ${ASTROLABE_IMAGE:-ghcr.io/aaronkyriesenbach/astrolabe}
     restart: unless-stopped
     depends_on:
       - app

@@ -39,7 +39,7 @@
   },
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
-  "description": "Sections that are absent are not managed. Sections that are present are fully managed: omitted fields are reset to the server defaults and, with reconciler.prune, extra resources are deleted.",
+  "description": "Sections that are absent are not managed. Sections that are present are fully managed: omitted fields are reset to the server defaults and, with astrolabe.prune, extra resources are deleted.",
   "properties": {
     "ai": {
       "additionalProperties": false,
@@ -348,6 +348,24 @@
             }
           },
           "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "astrolabe": {
+      "additionalProperties": false,
+      "properties": {
+        "allowVersionSkew": {
+          "type": "boolean"
+        },
+        "interval": {
+          "type": "string"
+        },
+        "prune": {
+          "type": "boolean"
+        },
+        "readyTimeout": {
+          "type": "string"
         }
       },
       "type": "object"
@@ -3172,24 +3190,6 @@
       },
       "type": "array"
     },
-    "reconciler": {
-      "additionalProperties": false,
-      "properties": {
-        "allowVersionSkew": {
-          "type": "boolean"
-        },
-        "interval": {
-          "type": "string"
-        },
-        "prune": {
-          "type": "boolean"
-        },
-        "readyTimeout": {
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
     "server": {
       "additionalProperties": false,
       "properties": {
@@ -3485,6 +3485,6 @@
       "type": "object"
     }
   },
-  "title": "bookorbit-reconciler configuration",
+  "title": "astrolabe configuration",
   "type": "object"
 }

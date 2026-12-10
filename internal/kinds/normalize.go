@@ -1,6 +1,6 @@
 package kinds
 
-import "github.com/aaronkyriesenbach/bookorbit-reconciler/internal/jsonv"
+import "github.com/aaronkyriesenbach/astrolabe/internal/jsonv"
 
 func dropResolvedFolders(want jsonv.Object) jsonv.Object {
 	destinations, ok := want["destinations"].(jsonv.Object)

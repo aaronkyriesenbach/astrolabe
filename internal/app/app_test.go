@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/config"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/defaults"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/jsonv"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/kinds"
+	"github.com/aaronkyriesenbach/astrolabe/internal/config"
+	"github.com/aaronkyriesenbach/astrolabe/internal/defaults"
+	"github.com/aaronkyriesenbach/astrolabe/internal/jsonv"
+	"github.com/aaronkyriesenbach/astrolabe/internal/kinds"
 )
 
 func parseConfig(t *testing.T, body string) *config.Config {
@@ -123,7 +123,7 @@ func TestVersionGate(t *testing.T) {
 	if err := r.checkVersion("v4.0.0"); err == nil {
 		t.Fatal("a major version difference must be refused")
 	}
-	r.cfg.Reconciler.AllowVersionSkew = true
+	r.cfg.Astrolabe.AllowVersionSkew = true
 	if err := r.checkVersion("v4.0.0"); err != nil {
 		t.Fatalf("allowVersionSkew should permit it: %v", err)
 	}

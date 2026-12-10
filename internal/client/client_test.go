@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/client"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/fakeserver"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/jsonv"
+	"github.com/aaronkyriesenbach/astrolabe/internal/client"
+	"github.com/aaronkyriesenbach/astrolabe/internal/fakeserver"
+	"github.com/aaronkyriesenbach/astrolabe/internal/jsonv"
 )
 
 func newClient(s *fakeserver.Server) *client.Client {

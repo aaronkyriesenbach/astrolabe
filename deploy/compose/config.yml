@@ -4,7 +4,7 @@ server:
     name: Administrator
     email: admin@example.com
 
-reconciler:
+astrolabe:
   prune: false
   interval: 5m
 

@@ -23,7 +23,7 @@ server:
     email: admin@example.com
     password: { env: ADMIN_PW }
   setupToken: { env: SETUP }
-reconciler:
+astrolabe:
   prune: true
   interval: 30s
 libraries:
@@ -41,8 +41,8 @@ func TestParseResolvesSecretsAndSections(t *testing.T) {
 	if cfg.Server.Admin.Password != "Passw0rd!" || cfg.Server.SetupToken != "tok-12345" {
 		t.Fatal("secret references were not resolved")
 	}
-	if !cfg.Reconciler.Prune || cfg.Reconciler.Interval.Seconds() != 30 {
-		t.Fatalf("reconciler block misread: %+v", cfg.Reconciler)
+	if !cfg.Astrolabe.Prune || cfg.Astrolabe.Interval.Seconds() != 30 {
+		t.Fatalf("astrolabe block misread: %+v", cfg.Astrolabe)
 	}
 	if _, ok := cfg.Sections["libraries"]; !ok {
 		t.Fatal("libraries section missing")
@@ -57,7 +57,7 @@ func TestPruneDefaultsToOff(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if cfg.Reconciler.Prune {
+	if cfg.Astrolabe.Prune {
 		t.Fatal("prune must default to false")
 	}
 }
@@ -96,8 +96,8 @@ func TestEnvOverridesAndFileVariants(t *testing.T) {
 		"BOOKORBIT_ADMIN_USERNAME":      "root",
 		"BOOKORBIT_ADMIN_PASSWORD":      "env-pass",
 		"BOOKORBIT_SETUP_TOKEN_FILE":    path,
-		"BOOKORBIT_RECONCILER_PRUNE":    "true",
-		"BOOKORBIT_RECONCILER_INTERVAL": "2m",
+		"ASTROLABE_PRUNE":    "true",
+		"ASTROLABE_INTERVAL": "2m",
 	})
 	cfg, err := Parse([]byte("libraries: []\n"), env)
 	if err != nil {
@@ -109,8 +109,8 @@ func TestEnvOverridesAndFileVariants(t *testing.T) {
 	if cfg.Server.SetupToken != "file-token" {
 		t.Fatalf("_FILE variant not applied: %q", cfg.Server.SetupToken)
 	}
-	if !cfg.Reconciler.Prune || cfg.Reconciler.Interval.Minutes() != 2 {
-		t.Fatalf("reconciler env overrides not applied: %+v", cfg.Reconciler)
+	if !cfg.Astrolabe.Prune || cfg.Astrolabe.Interval.Minutes() != 2 {
+		t.Fatalf("astrolabe env overrides not applied: %+v", cfg.Astrolabe)
 	}
 }
 

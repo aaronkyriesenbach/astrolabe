@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/jsonv"
+	"github.com/aaronkyriesenbach/astrolabe/internal/jsonv"
 )
 
 func typeName(v jsonv.Value) string {

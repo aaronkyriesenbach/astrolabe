@@ -3,7 +3,7 @@ package kinds
 import (
 	"testing"
 
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/jsonv"
+	"github.com/aaronkyriesenbach/astrolabe/internal/jsonv"
 )
 
 func TestSettingEncodingRoundTrips(t *testing.T) {

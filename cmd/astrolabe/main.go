@@ -14,18 +14,18 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/app"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/client"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/defaults"
-	"github.com/aaronkyriesenbach/bookorbit-reconciler/internal/schema"
+	"github.com/aaronkyriesenbach/astrolabe/internal/app"
+	"github.com/aaronkyriesenbach/astrolabe/internal/client"
+	"github.com/aaronkyriesenbach/astrolabe/internal/defaults"
+	"github.com/aaronkyriesenbach/astrolabe/internal/schema"
 )
 
 var version = "dev"
 
-const usage = `bookorbit-reconciler reconciles a BookOrbit server to a YAML file.
+const usage = `astrolabe reconciles a BookOrbit server to a YAML file.
 
 Usage:
-  bookorbit-reconciler <command> [flags]
+  astrolabe <command> [flags]
 
 Commands:
   validate     check the config file without contacting the server
@@ -39,7 +39,7 @@ Commands:
 Flags (validate, plan, apply, run):
   -config path   config file (default $BOOKORBIT_CONFIG or /config/config.yml)
   -prune         delete server resources that are not in the config
-  -no-prune      never delete (overrides reconciler.prune)
+  -no-prune      never delete (overrides astrolabe.prune)
   -log-format    json or text (default json)
   -health-addr   listen address for /healthz and /metrics in run mode
 `
